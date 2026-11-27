@@ -62,6 +62,7 @@ function ChannelBadge({ channel, onShowName, onHideName }: ChannelBadgeProps) {
         alt=""
         width={44}
         height={44}
+        unoptimized
         loading="lazy"
         decoding="async"
         className="h-full w-full rounded-md object-cover"

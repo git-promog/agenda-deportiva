@@ -723,6 +723,7 @@ Estado: **publicado en producción el 2026-09-09** (Fases 0–8); **ajustes UX d
 | 2026-11-17 | Fase L4 | `HomeDestacados` con texto limpio de canales, TV y flecha amarilla; superficies inferiores armonizadas (noticias, competiciones y resumen/actualización); dock móvil revisado con foco/touch; `ChannelCapsule` integrada en `SportEventModal` y detalle de evento junto a nombres legibles; QA integral en portada, `/envivo`, `/futbol`, `/nba` y detalle (320–1280) sin overflow ni controles <44 px, modal con foco/Escape/retorno correcto, reduced motion y consola limpia; 265 pruebas, TypeScript, lint, build 173/173 y `git diff --check` | Sección “Fase L4 — Armonización inferior, Modal/Detalle con iconos y QA integral multi-viewport” |
 | 2026-11-17 | Publicación V1.2 | Autorizada por el usuario; paquete `e195b8c` publicado en `release/v1-2-home-layout` y `main`; producción verificada con HTTP 200, iconos de canales 200, CSS con marcadores V1.2 y capturas de portada y detalle; rollback disponible en `d0515f9` | Sección “Publicación — Etapa V1.2 (2026-11-17)” |
 | 2026-11-18 | Ajuste post-V1.2 | `EN VIVO` con rojo más intenso; `× Limpiar` relleno en azul como `Filtrar` activo; indicador de swipe bajo la cápsula de canales; mitigación móvil del bloqueo al filtrar con `startTransition`, retiro de `backdrop-filter` en superficies fijas y `will-change: auto` del letrero; 266 pruebas, TypeScript, lint, build 173/173, QA 25 combinaciones y flujo de filtro móvil sin errores; **publicado en `0f467d1`** con deploy verificado | Sección “Ajustes post-publicación — 2026-11-18” |
+| 2026-11-19 | Optimización de imágenes | Se desactiva `next/image` para los logos de canales (`unoptimized`), sirviéndolos directamente desde `/images/channels/*.webp`; validación local: 0 URLs de canales a `/_next/image`, 39 logos únicos servidos directos; 267 pruebas, TypeScript, lint, build 173/173 y `git diff --check`; sin push ni deploy | Sección “Optimización de imágenes — 2026-11-19” |
 
 ## Nueva etapa — Auditoría y simplificación de la experiencia
 
@@ -1453,6 +1454,15 @@ Cada fase se ejecuta en una sesión independiente (salvo L0+L1 que pueden unirse
 - **Deploy verificado:** HTTP 200 en portada y detalle, CSS de producción con `gs-sticky-ad` y `gs-scroll-top`, y verificación CDP en 375 px: filtro `Fútbol Americano` sin errores, `× Limpiar` con `gs-button-secondary`, indicador de swipe presente y `EN VIVO` con el nuevo rojo.
 - **Rollback disponible:** `1a4cdba`.
 
+### Optimización de imágenes — 2026-11-19
+
+- **Motivo:** Vercel reportó el 100% de la cuota gratuita de Image Optimization – Transformations (5,000).
+- **Diagnóstico:** los logos de canales usaban `next/image` con srcset de 48/96 px y formatos AVIF/WebP. Aportaban hasta ~380 transformaciones, pero no explicaban por sí solos el total; el resto proviene de imágenes remotas de noticias, plataformas, Mundial y autores.
+- **Cambio aplicado:** `ChannelCapsule.tsx` usa `unoptimized`; los logos ya optimizados en WebP se sirven directamente desde `/images/channels/*.webp`.
+- **Evidencia local:** la build ya no genera URLs `/_next/image?url=%2Fimages%2Fchannels...`; se sirven 39 logos únicos directos en la portada.
+- **Validaciones:** 267 pruebas, TypeScript, lint, build 173/173 y `git diff --check` limpios.
+- **Estado de release:** cambio local sobre `5110684`; **sin push ni deploy**, pendiente de autorización y de observar el consumo de Vercel tras publicarlo.
+
 ---
 
 ### Handoff final — Etapa V1.2
@@ -1463,6 +1473,7 @@ Cada fase se ejecuta en una sesión independiente (salvo L0+L1 que pueden unirse
 - **Sin cambios:** datos, IDs, URLs públicas, SEO/schemas, Supabase, RLS, `.env.local` ni scripts de sincronización (`scraper.py`, `subir_agenda.py`, `sync-*.mjs`).
 - **Estado de release:** commit `e195b8c` (más docs `1a4cdba`) en `release/v1-2-home-layout` y `main`; deploy de producción verificado; rollback disponible en `d0515f9`.
 - **Ajustes post-publicación 2026-11-18:** rojo más intenso de `EN VIVO`, `× Limpiar` azul, indicador de swipe en canales y mitigaciones de estabilidad móvil al filtrar. **Publicados en `0f467d1` y verificados en producción.** Rollback local disponible en `1a4cdba`.
+- **Optimización de imágenes 2026-11-19:** logos de canales servidos directamente con `unoptimized` para dejar de consumir transformaciones de Vercel. Validado localmente; **pendiente de autorización para push/deploy**.
 - **Recordatorio:** cualquier cambio nuevo requiere alcance y autorización explícita.
 
 ## Prompt histórico — Fase L0 + Fase L1 (ejecutada)

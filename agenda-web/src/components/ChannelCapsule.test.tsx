@@ -40,6 +40,15 @@ describe('ChannelCapsule', () => {
     expect(screen.queryByRole('tooltip')).toBeNull();
   });
 
+  it('sirve los logos directamente sin pasar por el optimizador de Next', () => {
+    render(<ChannelCapsule canales="TUDN" />);
+
+    const image = screen.getByRole('button', { name: 'TUDN' }).querySelector('img');
+    expect(image?.getAttribute('src')).toContain('/images/channels/tudn.webp');
+    expect(image?.getAttribute('src')).not.toContain('/_next/image');
+    expect(image?.getAttribute('srcset')).toBeNull();
+  });
+
   it('muestra el indicador de swipe solo cuando los canales desbordan', () => {
     render(<ChannelCapsule canales="TUDN, ESPN 2, Fox Sports" />);
 

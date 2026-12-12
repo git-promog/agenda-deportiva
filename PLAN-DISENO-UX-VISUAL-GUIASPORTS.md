@@ -5,7 +5,7 @@
 ## Estado actual
 
 - Fecha de inicio: 2026-09-01.
-- Estado: **Fases 0 a 8 publicadas el 2026-09-09; Ajustes UX de Agenda y Filtros completados y autorizados para deploy el 2026-09-22; Bloque A y M1–M6 aprobados el 2026-10-27; paquete `11bf3a8` publicado en producción; corrección de estabilidad móvil `39b9960` publicada el 2026-10-27; Etapa V1.2 (Rediseño Home Layout y Sistema de Iconos de Canales) aprobada el 2026-11-13, Fases L0–L4 completadas y paquete `e195b8c` publicado el 2026-11-17; ajustes post-V1.2 publicados en `0f467d1` el 2026-11-18; optimización de imágenes de canales publicada en `0e42337` el 2026-11-19; Fase 1 de reducción de transformaciones validada localmente el 2026-11-19, pendiente de autorización de deploy.**
+- Estado: **Fases 0 a 8 publicadas el 2026-09-09; Ajustes UX de Agenda y Filtros completados y autorizados para deploy el 2026-09-22; Bloque A y M1–M6 aprobados el 2026-10-27; paquete `11bf3a8` publicado en producción; corrección de estabilidad móvil `39b9960` publicada el 2026-10-27; Etapa V1.2 (Rediseño Home Layout y Sistema de Iconos de Canales) aprobada el 2026-11-13, Fases L0–L4 completadas y paquete `e195b8c` publicado el 2026-11-17; ajustes post-V1.2 publicados en `0f467d1` el 2026-11-18; optimización de imágenes de canales publicada en `0e42337`; Fase 1 de reducción de transformaciones publicada en `ee62361` el 2026-11-19 tras reintento exitoso, con deploy verificado.**
 - Fase de cierre pre-diseño visual: completada el 27/08/2026.
 - A8: cerrado y documentado en el plan de remediación anterior.
 - Rama local: `main`, limpia y alineada con `origin/main` al crear este documento.
@@ -724,7 +724,7 @@ Estado: **publicado en producción el 2026-09-09** (Fases 0–8); **ajustes UX d
 | 2026-11-17 | Publicación V1.2 | Autorizada por el usuario; paquete `e195b8c` publicado en `release/v1-2-home-layout` y `main`; producción verificada con HTTP 200, iconos de canales 200, CSS con marcadores V1.2 y capturas de portada y detalle; rollback disponible en `d0515f9` | Sección “Publicación — Etapa V1.2 (2026-11-17)” |
 | 2026-11-18 | Ajuste post-V1.2 | `EN VIVO` con rojo más intenso; `× Limpiar` relleno en azul como `Filtrar` activo; indicador de swipe bajo la cápsula de canales; mitigación móvil del bloqueo al filtrar con `startTransition`, retiro de `backdrop-filter` en superficies fijas y `will-change: auto` del letrero; 266 pruebas, TypeScript, lint, build 173/173, QA 25 combinaciones y flujo de filtro móvil sin errores; **publicado en `0f467d1`** con deploy verificado | Sección “Ajustes post-publicación — 2026-11-18” |
 | 2026-11-19 | Optimización de imágenes | Se desactiva `next/image` para los logos de canales (`unoptimized`), sirviéndolos directamente desde `/images/channels/*.webp`; validación local: 0 URLs de canales a `/_next/image`, 39 logos únicos servidos directos; 267 pruebas, TypeScript, lint, build 173/173 y `git diff --check`; **publicado en `0e42337`** con deploy verificado | Sección “Optimización de imágenes — 2026-11-19” |
-| 2026-11-19 | Fase 1 transformaciones | TTL de imágenes a 30 días; logos de plataformas reducidos de 4168² a 256² y servidos con `unoptimized`; logos de hubs reducidos a máx. 256 px; Copa Mundial con copia display de 167×256; validación local: 0 URLs de plataformas/hubs al optimizador; 267 pruebas, TypeScript, lint, build 173/173 y `git diff --check`; sin push ni deploy | Sección “Fase 1 de reducción de transformaciones — 2026-11-19” |
+| 2026-11-19 | Fase 1 transformaciones | TTL de imágenes a 30 días; logos de plataformas reducidos de 4168² a 256² y servidos con `unoptimized`; logos de hubs reducidos a máx. 256 px; Copa Mundial con copia display de 167×256; validación local: 0 URLs de plataformas/hubs al optimizador; 267 pruebas, TypeScript, lint, build 173/173 y `git diff --check`; **publicado en `ee62361`** tras reintento de deploy | Sección “Fase 1 de reducción de transformaciones — 2026-11-19” |
 
 ## Nueva etapa — Auditoría y simplificación de la experiencia
 
@@ -1480,7 +1480,7 @@ Cada fase se ejecuta en una sesión independiente (salvo L0+L1 que pueden unirse
 - **Evidencia local:** `/plataformas` pasó de 180 URLs al optimizador a **0**; los hubs de portada también quedaron en **0** y sirven imágenes directas.
 - **Reducción de peso:** logos de plataformas de 64–176 KB a 2.8–7.4 KB; logos de hubs de 130–498 KB a 8.8–14 KB.
 - **Validaciones:** 267 pruebas, TypeScript, lint, build 173/173 y `git diff --check` limpios.
-- **Estado de release:** autorizado por el usuario; commit `ee62361` publicado en `release/v1-2-imageopt-fase1` y `main`. El primer deploy de Vercel falló (`dpl_BKnjDsYJoEed4RS2oYJdcCHqBZvo`); se prepara un reintento con la actualización de documentación y se verificará el estado del nuevo deployment antes de darlo por publicado.
+- **Estado de release:** autorizado por el usuario; commit `ee62361` publicado en `release/v1-2-imageopt-fase1` y `main`. El primer deploy de Vercel falló (`dpl_BKnjDsYJoEed4RS2oYJdcCHqBZvo`) por una causa transitoria; el reintento con `0abc87a` completó correctamente. Producción verificada: `/images/platforms/vix-logo.webp` sirve 4,052 bytes, `/plataformas` tiene 0 URLs al optimizador de plataformas y los hubs de portada tienen 0 URLs al optimizador. Rollback disponible en `c51b767`.
 
 ---
 
@@ -1493,7 +1493,7 @@ Cada fase se ejecuta en una sesión independiente (salvo L0+L1 que pueden unirse
 - **Estado de release:** commit `e195b8c` (más docs `1a4cdba`) en `release/v1-2-home-layout` y `main`; deploy de producción verificado; rollback disponible en `d0515f9`.
 - **Ajustes post-publicación 2026-11-18:** rojo más intenso de `EN VIVO`, `× Limpiar` azul, indicador de swipe en canales y mitigaciones de estabilidad móvil al filtrar. **Publicados en `0f467d1` y verificados en producción.** Rollback local disponible en `1a4cdba`.
 - **Optimización de imágenes 2026-11-19:** logos de canales servidos directamente con `unoptimized` para dejar de consumir transformaciones de Vercel. **Publicado en `0e42337` y verificado en producción.** Rollback local disponible en `5110684`.
-- **Fase 1 transformaciones 2026-11-19:** TTL a 30 días, logos de plataformas/hubs reducidos y servidos directos, Copa con copia display. Commit `ee62361` publicado; **primer deploy falló en Vercel** y está en reintento. Pendiente verificar el nuevo deployment y observar el consumo después.
+- **Fase 1 transformaciones 2026-11-19:** TTL a 30 días, logos de plataformas/hubs reducidos y servidos directos, Copa con copia display. **Publicado en `ee62361` (docs `0abc87a`) tras reintento exitoso** y verificado en producción. Rollback local disponible en `c51b767`. Siguiente paso: observar Vercel → Usage → Image Optimization.
 - **Recordatorio:** cualquier cambio nuevo requiere alcance y autorización explícita.
 
 ## Prompt histórico — Fase L0 + Fase L1 (ejecutada)

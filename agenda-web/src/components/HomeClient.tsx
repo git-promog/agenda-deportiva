@@ -506,7 +506,7 @@ export default function HomeClient({ initialEventos, initialNoticias, initialUlt
                 <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-transparent to-yellow-600/5 opacity-50 group-hover:opacity-100 transition-opacity"></div>
                 <div className="relative z-10 flex flex-col items-center">
                   <div className="h-10 w-auto mb-1.5 transform group-hover:scale-110 transition-transform duration-500">
-                    <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo.webp" alt="FIFA 2026" width={40} height={40} className="h-full w-auto object-contain" />
+                    <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo-display.webp" alt="FIFA 2026" width={40} height={40} unoptimized className="h-full w-auto object-contain" />
                   </div>
                   <div className="text-[10px] font-black uppercase text-yellow-500 tracking-widest group-hover:text-yellow-400 transition-colors whitespace-nowrap">Mundial 2026</div>
                 </div>
@@ -519,7 +519,7 @@ export default function HomeClient({ initialEventos, initialNoticias, initialUlt
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-indigo-500/5 opacity-50 group-hover:opacity-100 transition-opacity"></div>
                 <div className="relative z-10 flex flex-col items-center">
                   <div className="h-10 w-auto mb-1.5 transform group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
-                    <NextImage src="/images/logo_ligas/liga_mx.webp" alt="Liga MX" width={40} height={40} className="h-full w-auto object-contain" />
+                    <NextImage src="/images/logo_ligas/liga_mx.webp" alt="Liga MX" width={40} height={40} unoptimized className="h-full w-auto object-contain" />
                   </div>
                   <div className="text-[10px] font-black uppercase text-slate-400 group-hover:text-blue-400 transition-colors whitespace-nowrap">Liga MX</div>
                 </div>
@@ -532,7 +532,7 @@ export default function HomeClient({ initialEventos, initialNoticias, initialUlt
                 <div className="absolute inset-0 bg-gradient-to-br from-sky-500/10 via-transparent to-blue-600/5 opacity-50 group-hover:opacity-100 transition-opacity"></div>
                 <div className="relative z-10 flex flex-col items-center">
                   <div className="h-10 w-auto mb-1.5 transform group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
-                    <NextImage src="/images/logo_ligas/uefa_champions_league.webp" alt="Champions League" width={40} height={40} className="h-full w-auto object-contain" />
+                    <NextImage src="/images/logo_ligas/uefa_champions_league.webp" alt="Champions League" width={40} height={40} unoptimized className="h-full w-auto object-contain" />
                   </div>
                   <div className="text-[10px] font-black uppercase text-slate-400 group-hover:text-sky-400 transition-colors whitespace-nowrap">Champions</div>
                 </div>
@@ -545,7 +545,7 @@ export default function HomeClient({ initialEventos, initialNoticias, initialUlt
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-pink-500/5 opacity-50 group-hover:opacity-100 transition-opacity"></div>
                 <div className="relative z-10 flex flex-col items-center">
                   <div className="h-10 w-auto mb-1.5 transform group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
-                    <NextImage src="/images/logo_ligas/premier_league.webp" alt="Premier League" width={40} height={40} className="h-full w-auto object-contain" />
+                    <NextImage src="/images/logo_ligas/premier_league.webp" alt="Premier League" width={40} height={40} unoptimized className="h-full w-auto object-contain" />
                   </div>
                   <div className="text-[10px] font-black uppercase text-slate-400 group-hover:text-purple-400 transition-colors whitespace-nowrap">Premier League</div>
                 </div>

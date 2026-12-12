@@ -420,10 +420,11 @@ export default function MundialClient({ noticias }: { noticias: Noticia[] }) {
               <div className="flex items-center gap-5">
                 <div className="relative bg-slate-900/80 border border-slate-700/60 p-2.5 rounded-2xl shadow-lg w-20 h-20 md:w-28 md:h-28 flex items-center justify-center overflow-hidden shrink-0">
                   <NextImage
-                    src="/images/mundial/Copa_Mundial_FIFA_2026-logo.webp" 
-                    alt="Copa Mundial de la FIFA 2026™" 
+                    src="/images/mundial/Copa_Mundial_FIFA_2026-logo-display.webp"
+                    alt="Copa Mundial de la FIFA 2026™"
                     fill
                     sizes="112px"
+                    unoptimized
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -481,7 +482,7 @@ export default function MundialClient({ noticias }: { noticias: Noticia[] }) {
               )}
               <nav className="flex items-center gap-2 py-1 overflow-x-auto scrollbar-hide w-full md:justify-center">
                 <div className="hidden md:block mr-4 border-r border-white/10 pr-4">
-                  <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo.webp" alt="FIFA 2026" width={32} height={32} className="h-8 w-auto" />
+                  <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo-display.webp" alt="FIFA 2026" width={32} height={32} unoptimized className="h-8 w-auto" />
                 </div>
                 {TAB_CONFIG.map((tab) => (
                   <button
@@ -906,7 +907,7 @@ export default function MundialClient({ noticias }: { noticias: Noticia[] }) {
                  className="relative overflow-hidden bg-slate-900/50 border border-slate-800 p-8 rounded-[32px] hover:border-green-500/30 transition-all cursor-pointer group"
                >
                  <div className="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo.webp" alt="FIFA 2026" fill sizes="128px" className="w-full h-full object-contain" />
+                    <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo-display.webp" alt="FIFA 2026" fill sizes="128px" unoptimized className="w-full h-full object-contain" />
                  </div>
                  <Calendar className="text-green-500 mb-4" size={32} />
                  <h3 className="text-lg font-black italic uppercase text-white mb-2">Calendario</h3>
@@ -917,7 +918,7 @@ export default function MundialClient({ noticias }: { noticias: Noticia[] }) {
                  className="relative overflow-hidden bg-slate-900/50 border border-slate-800 p-8 rounded-[32px] hover:border-blue-500/30 transition-all cursor-pointer group"
                >
                  <div className="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo.webp" alt="FIFA 2026" fill sizes="128px" className="w-full h-full object-contain" />
+                    <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo-display.webp" alt="FIFA 2026" fill sizes="128px" unoptimized className="w-full h-full object-contain" />
                  </div>
                  <Table className="text-blue-500 mb-4" size={32} />
                  <h3 className="text-lg font-black italic uppercase text-white mb-2">Tabla de Grupos</h3>
@@ -928,7 +929,7 @@ export default function MundialClient({ noticias }: { noticias: Noticia[] }) {
                  className="relative overflow-hidden bg-slate-900/50 border border-slate-800 p-8 rounded-[32px] hover:border-yellow-500/30 transition-all cursor-pointer group"
                >
                  <div className="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo.webp" alt="FIFA 2026" fill sizes="128px" className="w-full h-full object-contain" />
+                    <NextImage src="/images/mundial/Copa_Mundial_FIFA_2026-logo-display.webp" alt="FIFA 2026" fill sizes="128px" unoptimized className="w-full h-full object-contain" />
                  </div>
                  <MapPin className="text-yellow-500 mb-4" size={32} />
                  <h3 className="text-lg font-black italic uppercase text-white mb-2">Sedes del torneo</h3>

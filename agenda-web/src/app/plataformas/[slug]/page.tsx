@@ -61,6 +61,7 @@ export default async function PlatformDetail({ params }: Props) {
                     alt={platform.name}
                     fill
                     sizes="128px"
+                    unoptimized
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>

@@ -1480,7 +1480,7 @@ Cada fase se ejecuta en una sesión independiente (salvo L0+L1 que pueden unirse
 - **Evidencia local:** `/plataformas` pasó de 180 URLs al optimizador a **0**; los hubs de portada también quedaron en **0** y sirven imágenes directas.
 - **Reducción de peso:** logos de plataformas de 64–176 KB a 2.8–7.4 KB; logos de hubs de 130–498 KB a 8.8–14 KB.
 - **Validaciones:** 267 pruebas, TypeScript, lint, build 173/173 y `git diff --check` limpios.
-- **Estado de release:** cambios locales sobre `c51b767`; **sin push ni deploy**, pendientes de autorización y posterior observación del consumo.
+- **Estado de release:** autorizado por el usuario; commit `ee62361` publicado en `release/v1-2-imageopt-fase1` y `main`. El primer deploy de Vercel falló (`dpl_BKnjDsYJoEed4RS2oYJdcCHqBZvo`); se prepara un reintento con la actualización de documentación y se verificará el estado del nuevo deployment antes de darlo por publicado.
 
 ---
 
@@ -1493,7 +1493,7 @@ Cada fase se ejecuta en una sesión independiente (salvo L0+L1 que pueden unirse
 - **Estado de release:** commit `e195b8c` (más docs `1a4cdba`) en `release/v1-2-home-layout` y `main`; deploy de producción verificado; rollback disponible en `d0515f9`.
 - **Ajustes post-publicación 2026-11-18:** rojo más intenso de `EN VIVO`, `× Limpiar` azul, indicador de swipe en canales y mitigaciones de estabilidad móvil al filtrar. **Publicados en `0f467d1` y verificados en producción.** Rollback local disponible en `1a4cdba`.
 - **Optimización de imágenes 2026-11-19:** logos de canales servidos directamente con `unoptimized` para dejar de consumir transformaciones de Vercel. **Publicado en `0e42337` y verificado en producción.** Rollback local disponible en `5110684`.
-- **Fase 1 transformaciones 2026-11-19:** TTL a 30 días, logos de plataformas/hubs reducidos y servidos directos, Copa con copia display. Validado localmente; **pendiente de autorización para push/deploy** y de observar el consumo después.
+- **Fase 1 transformaciones 2026-11-19:** TTL a 30 días, logos de plataformas/hubs reducidos y servidos directos, Copa con copia display. Commit `ee62361` publicado; **primer deploy falló en Vercel** y está en reintento. Pendiente verificar el nuevo deployment y observar el consumo después.
 - **Recordatorio:** cualquier cambio nuevo requiere alcance y autorización explícita.
 
 ## Prompt histórico — Fase L0 + Fase L1 (ejecutada)
